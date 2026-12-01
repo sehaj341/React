@@ -2,12 +2,15 @@ import TextField from '@mui/material/TextField';
 import {useState} from "react"
 import Button from '@mui/material/Button';
 import "./Searchbox.css"
+const API_KEYY = import.meta.env.VITE_API_KEY;
 export default function Searchbox({updateInfo}){
      let [city,setCity]=useState("");
      let [error,setError]=useState(false);
+     const API_URL="https://api.openweathermap.org/data/2.5/weather";
+   
     let getWeatherInfo=async()=>{
         try{
-             let response=await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=b82aa26a67a258001036e805b80c1273&units=metric`);
+             let response=await fetch(`${API_URL}?q=${city}&appid=${API_KEYY}`);
 let jsonResponse=await response.json();
 let result={
     city:city,
